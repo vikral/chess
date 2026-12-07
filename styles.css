@@ -18,7 +18,7 @@
 * { box-sizing: border-box; }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
@@ -545,8 +545,8 @@ h1, h2, p { margin-top: 0; }
   .brand { gap: 8px; }
   .brand-mark { font-size: 25px; }
   .brand-name { font-size: 9px; }
-  .topbar-note { font-size: 7px; letter-spacing: 0.09em; }
-  .topbar-link { display: none; }
+  .topbar-note { display: none; }
+  .topbar-link { display: inline-flex; align-items: center; flex: 0 0 auto; font-size: 8px; letter-spacing: 0.1em; white-space: nowrap; }
   .page-shell { width: calc(100% - 24px); }
   .intro { padding: 25px 0 18px; }
   .intro h1 { font-size: 32px; }
