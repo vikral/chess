@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12100f" />
+    <meta
+      name="description"
+      content="A medieval-fantasy chess table. Play against the computer or challenge a friend."
+    />
+    <title>Crown &amp; Check — A chess game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Crown and Check home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span class="brand-name">CROWN <span>&amp; CHECK</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> THE KEEP · CHESS TABLE</div>
+      <a class="topbar-link" href="./about.html">
+        ABOUT <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <div class="eyebrow"><span></span> THE BOARD AWAITS <span></span></div>
+        <h1>A contest of <em>crowns.</em></h1>
+        <p>Gather at the table. The next move is yours.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Chess game">
+        <div class="board-column">
+          <div class="player-strip opponent-strip">
+            <div class="player-identity">
+              <div class="avatar computer-avatar" id="opponent-avatar" aria-hidden="true">♟</div>
+              <div>
+                <div class="player-name" id="opponent-name">The Warden</div>
+                <div class="player-subtitle" id="opponent-subtitle">An old and patient rival</div>
+              </div>
+            </div>
+            <div class="captured-pieces" id="opponent-captures" aria-label="Pieces captured by opponent"></div>
+            <div class="turn-indicator" id="opponent-indicator" aria-label="Opponent to move"></div>
+          </div>
+
+          <div class="board-frame">
+            <div class="rank-labels" id="rank-labels" aria-hidden="true"></div>
+            <div class="chessboard" id="board" role="grid" aria-label="Chessboard"></div>
+            <div class="file-labels" id="file-labels" aria-hidden="true"></div>
+          </div>
+
+          <div class="player-strip self-strip">
+            <div class="player-identity">
+              <div class="avatar self-avatar" aria-hidden="true">♙</div>
+              <div>
+                <div class="player-name">You</div>
+                <div class="player-subtitle" id="self-subtitle">White · playing now</div>
+              </div>
+            </div>
+            <div class="captured-pieces" id="self-captures" aria-label="Pieces captured by you"></div>
+            <div class="turn-indicator active" id="self-indicator" aria-label="Your turn"></div>
+          </div>
+
+          <div class="board-footer">
+            <span><span class="sound-wave" aria-hidden="true">♫</span> <span id="sound-state">SOUND ON</span></span>
+            <span>STANDARD · NO CLOCK</span>
+          </div>
+        </div>
+
+        <aside class="game-panel" aria-label="Game controls">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker">THE KEEP</div>
+              <h2>The great hall</h2>
+            </div>
+            <div class="round-badge" title="A fresh game">01</div>
+          </div>
+
+          <div class="mode-control">
+            <div class="control-label">PLAYING</div>
+            <div class="segmented-control" role="group" aria-label="Choose game mode">
+              <button class="segment active" id="computer-mode" type="button" aria-pressed="true">
+                <span aria-hidden="true">✦</span> Computer
+              </button>
+              <button class="segment" id="player-mode" type="button" aria-pressed="false">
+                <span aria-hidden="true">♟</span> Friend
+              </button>
+            </div>
+          </div>
+
+          <label class="difficulty-control" id="difficulty-control">
+            <span class="control-label">OPPONENT</span>
+            <span class="select-wrap">
+              <span class="difficulty-icon" aria-hidden="true">♞</span>
+              <select id="difficulty" aria-label="Computer difficulty">
+                <option value="1">The Casual · Easy</option>
+                <option value="2" selected>The Regular · Medium</option>
+                <option value="3">The Strategist · Hard</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </span>
+          </label>
+
+          <div class="match-status" aria-live="polite">
+            <div class="status-orb" id="status-orb"><span></span></div>
+            <div>
+              <div class="status-title" id="status-title">White to move</div>
+              <div class="status-caption" id="status-caption">Make the opening move</div>
+            </div>
+          </div>
+
+          <div class="move-section">
+            <div class="section-heading">
+              <span class="control-label">MOVES</span>
+              <span class="move-count" id="move-count">0 moves</span>
+            </div>
+            <div class="move-list" id="move-list" aria-label="Move history">
+              <div class="empty-moves" id="empty-moves">
+                <span aria-hidden="true">✧</span>
+                <p>Your story starts<br />with a single move.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <button class="action-button primary-action" id="new-game" type="button">
+              <span aria-hidden="true">↻</span> New game
+            </button>
+            <div class="secondary-actions">
+              <button class="action-button secondary-action" id="undo-move" type="button" disabled>
+                <span aria-hidden="true">↶</span> Undo
+              </button>
+              <button class="action-button secondary-action icon-action" id="sound-toggle" type="button" aria-label="Mute sounds" title="Mute sounds">
+                <span id="sound-icon" aria-hidden="true">♫</span>
+              </button>
+              <button class="action-button secondary-action icon-action" id="flip-board" type="button" aria-label="Flip board" title="Flip board">
+                <span aria-hidden="true">⇅</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-footnote"><span>♔</span> MAY THE WISEST MOVE WIN</div>
+        </aside>
+      </section>
+      <footer class="page-footer">NO CLOCKS. NO PRESSURE. JUST CHESS.</footer>
+    </main>
+
+    <div class="promotion-backdrop" id="promotion-dialog" hidden>
+      <div class="promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotion-title">
+        <div class="panel-kicker">A MOMENT OF CHOICE</div>
+        <h2 id="promotion-title">Promote your pawn</h2>
+        <p>Choose the piece your pawn will become.</p>
+        <div class="promotion-options" id="promotion-options"></div>
+      </div>
+    </div>
+
+    <noscript><p class="noscript-message">Please enable JavaScript to play chess.</p></noscript>
+  </body>
+</html>
