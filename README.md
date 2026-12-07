@@ -2,6 +2,12 @@
 
 A static, responsive chess game with an About page, ready for GitHub Pages. Play locally against a computer opponent or pass the board between two players.
 
+## Play online
+
+[Play Crown & Check on GitHub Pages](https://vikral.github.io/chess/)
+
+Learn more on the [About page](https://vikral.github.io/chess/about.html), or visit [Vikral's portfolio](https://vikral.netlify.app/).
+
 ## Play locally
 
 Open `index.html` from a local web server (ES modules are not supported by every browser when opened as a `file://` URL). For example:
