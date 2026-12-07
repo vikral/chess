@@ -425,6 +425,7 @@ h1, h2, p { margin-top: 0; }
 .panel-footnote { margin-top: 19px; color: #93816a; text-align: center; font-size: 7px; letter-spacing: 0.13em; }
 .panel-footnote span { margin-right: 5px; color: #c69a58; font-size: 12px; vertical-align: -1px; }
 .page-footer { padding: 26px 0 18px; color: #887a68; text-align: center; font-size: 8px; letter-spacing: 0.2em; }
+.mobile-about-link { display: none; }
 
 .promotion-backdrop {
   position: fixed;
@@ -546,7 +547,10 @@ h1, h2, p { margin-top: 0; }
   .brand-mark { font-size: 25px; }
   .brand-name { font-size: 9px; }
   .topbar-note { display: none; }
-  .topbar-link { display: inline-flex; align-items: center; flex: 0 0 auto; font-size: 8px; letter-spacing: 0.1em; white-space: nowrap; }
+  .topbar-link { display: none; }
+  .page-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .mobile-about-link { display: inline-flex; align-items: center; gap: 5px; color: #d3b16d; font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-decoration: none; }
+  .mobile-about-link:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
   .page-shell { width: calc(100% - 24px); }
   .intro { padding: 25px 0 18px; }
   .intro h1 { font-size: 32px; }
